@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RŌSOKU — La Voie des Mèches · Kursin's Lab</title>
+<meta name="description" content="Action-RPG dans un Japon féodal futuriste où chaque coup d'épée est une bougie japonaise. Gratuit sur Android et Windows.">
+<meta name="theme-color" content="#0b0814">
+<meta property="og:title" content="RŌSOKU — La Voie des Mèches">
+<meta property="og:description" content="Chaque coup d'épée est une bougie japonaise. Gratuit sur Android et Windows.">
+<meta property="og:image" content="images/visuel-1.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/icone.png">
+<style>
+:root{--bg:#0b0814;--panel:#151024;--panel2:#1d1631;--line:#2d2447;--txt:#f3eee6;--mute:#a79fbd;--gold:#e8c88a;--cyan:#33e6ff;--red:#ff3b5c;--green:#38e08a;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--cyan);text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+[hidden]{display:none!important}
+
+/* barre */
+.top{position:sticky;top:0;z-index:20;background:rgba(11,8,20,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--txt);font-weight:700;letter-spacing:.04em}
+.brand img{width:30px;height:30px;border-radius:8px}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--mute);font:600 13px system-ui;padding:6px 12px;cursor:pointer}
+.lang button.on{background:var(--gold);color:#1a1205}
+
+/* héros */
+.hero{position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:url(images/fond.jpg) center/cover;opacity:.55;filter:saturate(1.15)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,8,20,.2) 0%,rgba(11,8,20,.75) 60%,var(--bg) 100%)}
+.hero .wrap{position:relative;z-index:1;padding:56px 20px 36px}
+.logo{width:min(560px,90%);margin:0 auto 18px;filter:drop-shadow(0 6px 30px rgba(0,0,0,.6))}
+.tag{text-align:center;color:var(--gold);font-size:clamp(17px,2.4vw,21px);max-width:640px;margin:0 auto}
+
+/* fiche app */
+.card{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:26px;padding:22px;margin:30px auto 0;max-width:820px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.card .ico{width:112px;height:112px;border-radius:26px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.card h1{font-size:clamp(22px,3vw,28px);line-height:1.15}
+.card .studio{color:var(--mute);font-size:14px;margin:2px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12px;font-weight:600;color:var(--mute);background:#ffffff0d;border:1px solid var(--line);padding:4px 10px;border-radius:999px}
+.chip.free{color:var(--green);border-color:#38e08a55}
+.get{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:16px;padding:15px 18px;border-radius:16px;color:#120c06;background:var(--gold);border:0;transition:transform .15s,box-shadow .15s;box-shadow:0 6px 22px rgba(232,200,138,.25)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(232,200,138,.38)}
+.btn.alt{background:var(--cyan);box-shadow:0 6px 22px rgba(51,230,255,.22)}
+.btn svg{width:22px;height:22px;flex:none}
+.btn small{display:block;font-weight:500;font-size:12px;opacity:.75}
+.mirror{grid-column:1/-1;text-align:center;font-size:13px;color:var(--mute)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);max-width:820px;margin:18px auto 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats div{text-align:center;padding:14px 6px;border-right:1px solid var(--line)}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font-size:19px}
+.stats span{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+
+section{padding:46px 0 0}
+h2{font-size:22px;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:6px;height:22px;border-radius:2px;background:linear-gradient(var(--cyan),var(--red))}
+
+/* galerie */
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;-webkit-overflow-scrolling:touch}
+.gal img{height:300px;width:auto;border-radius:var(--r);border:1px solid var(--line);scroll-snap-align:start;cursor:zoom-in;flex:none}
+.gal::-webkit-scrollbar{height:6px}.gal::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+
+.desc p{color:#d9d2e8;margin-bottom:12px;max-width:760px}
+.desc strong{color:var(--gold)}
+
+/* points forts */
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.feat div{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.feat .k{font-size:26px;margin-bottom:6px}
+.feat h3{font-size:16px;margin-bottom:4px}
+.feat p{font-size:14px;color:var(--mute)}
+
+/* infos */
+.info{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.box h3{font-size:16px;margin-bottom:10px;color:var(--gold)}
+.box dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px}
+.box dt{color:var(--mute)}
+.box ol{padding-left:20px;font-size:14px;color:#d9d2e8}
+.box ol li{margin-bottom:6px}
+
+.note{font-size:13px;color:var(--mute);background:#ff3b5c12;border:1px solid #ff3b5c40;border-radius:14px;padding:12px 14px;margin-top:14px}
+
+footer{margin-top:56px;border-top:1px solid var(--line);padding:30px 0 40px;text-align:center;color:var(--mute);font-size:13px}
+footer img{width:170px;margin:0 auto 12px;opacity:.9}
+
+/* visionneuse */
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px}
+.lb img{max-height:92vh;border-radius:12px}
+
+@media (max-width:640px){
+  .hero .wrap{padding-top:34px}
+  .card{grid-template-columns:auto 1fr;padding:16px;gap:14px;border-radius:22px}
+  .card .ico{width:80px;height:80px;border-radius:20px}
+  .get{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stats div:nth-child(2){border-right:0}
+  .stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .gal img{height:200px}
+  .info{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="#"><img src="images/icone.png" alt="">RŌSOKU</a>
+  <div class="lang" role="group" aria-label="Langue / Language">
+    <button data-set="fr" class="on">FR</button><button data-set="en">EN</button>
+  </div>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <img class="logo" src="images/logo.png" alt="RŌSOKU — La Voie des Mèches">
+  <p class="tag"><span data-l="fr">Un action-RPG dans un Japon féodal futuriste où chaque coup d'épée est une bougie japonaise.</span><span data-l="en" hidden>An action-RPG in a futuristic feudal Japan where every sword strike is a Japanese candlestick.</span></p>
+
+  <div class="card">
+    <img class="ico" src="images/icone.png" alt="Icône RŌSOKU">
+    <div>
+      <h1>RŌSOKU — La Voie des Mèches</h1>
+      <div class="studio">Kursin's Lab</div>
+      <div class="chips">
+        <span class="chip free" data-l="fr">Gratuit</span><span class="chip free" data-l="en" hidden>Free</span>
+        <span class="chip">Action-RPG</span>
+        <span class="chip">Android</span>
+        <span class="chip">Windows</span>
+        <span class="chip">v0.6.2</span>
+      </div>
+    </div>
+    <div class="get">
+      <a class="btn" href="telecharger/Rosoku-Android.apk" download>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.86 3.22A11.4 11.4 0 0 0 12 8.08c-1.77 0-3.43.39-4.92 1.06L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
+        <span><span data-l="fr">Télécharger pour Android</span><span data-l="en" hidden>Download for Android</span><small>APK · 2,1 Mo</small></span>
+      </a>
+      <a class="btn alt" href="telecharger/Rosoku-Windows.zip" download>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.5-1v7H3zm8.5-1.15L21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zm8.5 0H21V21l-9.5-1.35z"/></svg>
+        <span><span data-l="fr">Télécharger pour Windows</span><span data-l="en" hidden>Download for Windows</span><small>Windows 10/11 · 1,9 Mo</small></span>
+      </a>
+      <div class="mirror"><span data-l="fr">Lien de secours :</span><span data-l="en" hidden>Mirror:</span> <a href="https://drive.google.com/drive/folders/1ZdNOwb9VeWxCmLLSHgsa2fiUal1Ag2Xp" target="_blank" rel="noopener">Google Drive</a></div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div><b>1</b><span data-l="fr">Joueur</span><span data-l="en" hidden>Player</span></div>
+    <div><b>FR · EN</b><span data-l="fr">Langues</span><span data-l="en" hidden>Languages</span></div>
+    <div><b>0 €</b><span data-l="fr">Prix</span><span data-l="en" hidden>Price</span></div>
+    <div><b>12+</b><span data-l="fr">Âge conseillé</span><span data-l="en" hidden>Suggested age</span></div>
+  </div>
+</div></div>
+
+<main class="wrap">
+
+<section>
+  <h2><span data-l="fr">Aperçu</span><span data-l="en" hidden>Preview</span></h2>
+  <div class="gal">
+    <img src="images/visuel-1.jpg" alt="RŌSOKU — samouraï sous la pluie de néons" loading="lazy">
+    <img src="images/visuel-3.jpg" alt="RŌSOKU — affiche verticale" loading="lazy">
+    <img src="images/visuel-2.jpg" alt="RŌSOKU — la ville de Néo-Sakata" loading="lazy">
+    <img src="images/couverture.jpg" alt="RŌSOKU — couverture" loading="lazy">
+  </div>
+</section>
+
+<section class="desc">
+  <h2><span data-l="fr">À propos du jeu</span><span data-l="en" hidden>About the game</span></h2>
+  <div data-l="fr">
+    <p><strong>Le marché a remplacé l'empereur.</strong> Dans un Japon féodal futuriste gouverné par les marchés, Kaede Sōma, trader-rōnin ruinée, reprend la voie des mèches sur l'île de Néo-Sakata. Sous la pluie de néons, samouraïs-robots, clans de spéculateurs et prêtresses des chandeliers se disputent la ville.</p>
+    <p><strong>Chaque attaque est une bougie.</strong> Vos coups dessinent des chandeliers japonais : un marteau pour briser une garde, une étoile du soir pour retourner un combat, un doji pour tout suspendre. Lisez le marché, frappez au bon moment.</p>
+    <p><strong>Votre vie est votre capital.</strong> Combattez avec effet de levier, posez votre stop-loss et choisissez quand prendre vos gains. Une erreur de discipline coûte cher.</p>
+    <p>Cette version contient la campagne de l'île de Néo-Sakata. Les autres régions (Forêt Ichimoku, Mont Shikin, Baie des Gaps, Cité du Shōgun) arriveront avec la grande version du jeu.</p>
+  </div>
+  <div data-l="en" hidden>
+    <p><strong>The market has replaced the emperor.</strong> In a futuristic feudal Japan ruled by markets, Kaede Sōma, a ruined trader-rōnin, walks the Way of the Wicks again on Neo-Sakata island. Under neon rain, robot samurai, speculator clans and candlestick priestesses fight over the city.</p>
+    <p><strong>Every strike is a candle.</strong> Your attacks draw Japanese candlesticks: a hammer to break a guard, an evening star to turn a fight around, a doji to freeze everything. Read the market, strike at the right moment.</p>
+    <p><strong>Your health is your capital.</strong> Fight with leverage, set your stop-loss and choose when to take profit. Bad discipline is expensive.</p>
+    <p>This version contains the Neo-Sakata island campaign. The other regions (Ichimoku Forest, Mount Shikin, Gap Bay, Shōgun City) will come with the full version of the game.</p>
+  </div>
+</section>
+
+<section>
+  <h2><span data-l="fr">Points forts</span><span data-l="en" hidden>Highlights</span></h2>
+  <div class="feat">
+    <div><div class="k">🕯️</div><h3 data-l="fr">Combat en bougies</h3><h3 data-l="en" hidden>Candlestick combat</h3><p data-l="fr">Marteau, doji, étoile du soir : chaque figure est une technique.</p><p data-l="en" hidden>Hammer, doji, evening star: every pattern is a technique.</p></div>
+    <div><div class="k">⚔️</div><h3 data-l="fr">Levier et stop-loss</h3><h3 data-l="en" hidden>Leverage and stop-loss</h3><p data-l="fr">Risquez plus pour frapper plus fort, mais protégez votre capital.</p><p data-l="en" hidden>Risk more to hit harder, but protect your capital.</p></div>
+    <div><div class="k">🏯</div><h3 data-l="fr">Néo-Sakata</h3><h3 data-l="en" hidden>Neo-Sakata</h3><p data-l="fr">Une île en nuit de néon, ses quartiers, ses clans et sa fin.</p><p data-l="en" hidden>A neon-night island, its districts, its clans and its ending.</p></div>
+    <div><div class="k">📜</div><h3 data-l="fr">Le Codex</h3><h3 data-l="en" hidden>The Codex</h3><p data-l="fr">Débloquez et apprenez les figures de bougies en jouant.</p><p data-l="en" hidden>Unlock and learn candlestick patterns as you play.</p></div>
+    <div><div class="k">📱</div><h3 data-l="fr">Tactile et clavier</h3><h3 data-l="en" hidden>Touch and keyboard</h3><p data-l="fr">Commandes tactiles sur Android, clavier et souris sur Windows.</p><p data-l="en" hidden>Touch controls on Android, keyboard and mouse on Windows.</p></div>
+    <div><div class="k">⚙️</div><h3 data-l="fr">Pensé pour tous les appareils</h3><h3 data-l="en" hidden>Built for every device</h3><p data-l="fr">Qualité graphique réglable et compteur d'images.</p><p data-l="en" hidden>Adjustable graphics quality and FPS counter.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2><span data-l="fr">Installer</span><span data-l="en" hidden>Install</span></h2>
+  <div class="info">
+    <div class="box">
+      <h3>Android</h3>
+      <ol data-l="fr"><li>Touchez « Télécharger pour Android ».</li><li>Ouvrez le fichier Rosoku-Android.apk.</li><li>Autorisez l'installation depuis cette source si le téléphone le demande.</li><li>Lancez RŌSOKU depuis vos applications.</li></ol>
+      <ol data-l="en" hidden><li>Tap "Download for Android".</li><li>Open the Rosoku-Android.apk file.</li><li>Allow installs from this source if your phone asks.</li><li>Launch RŌSOKU from your apps.</li></ol>
+    </div>
+    <div class="box">
+      <h3>Windows</h3>
+      <ol data-l="fr"><li>Cliquez sur « Télécharger pour Windows ».</li><li>Clic droit sur le zip, puis « Extraire tout ».</li><li>Lancez Rosoku.exe.</li><li>Si SmartScreen s'affiche : « Informations complémentaires » puis « Exécuter quand même ».</li></ol>
+      <ol data-l="en" hidden><li>Click "Download for Windows".</li><li>Right-click the zip, then "Extract All".</li><li>Run Rosoku.exe.</li><li>If SmartScreen appears: "More info" then "Run anyway".</li></ol>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span data-l="fr">Informations</span><span data-l="en" hidden>Information</span></h2>
+  <div class="info">
+    <div class="box">
+      <h3 data-l="fr">Configuration</h3><h3 data-l="en" hidden>Requirements</h3>
+      <dl>
+        <dt>Android</dt><dd data-l="fr">Android 7.0 ou plus récent</dd><dd data-l="en" hidden>Android 7.0 or later</dd>
+        <dt>Windows</dt><dd data-l="fr">Windows 10 ou 11 (64 bits)</dd><dd data-l="en" hidden>Windows 10 or 11 (64-bit)</dd>
+        <dt data-l="fr">Taille</dt><dt data-l="en" hidden>Size</dt><dd data-l="fr">environ 2 Mo</dd><dd data-l="en" hidden>about 2 MB</dd>
+        <dt data-l="fr">Internet</dt><dt data-l="en" hidden>Internet</dt><dd data-l="fr">pas nécessaire pour jouer</dd><dd data-l="en" hidden>not needed to play</dd>
+      </dl>
+    </div>
+    <div class="box">
+      <h3 data-l="fr">Fiche</h3><h3 data-l="en" hidden>Details</h3>
+      <dl>
+        <dt>Studio</dt><dd>Kursin's Lab</dd>
+        <dt>Version</dt><dd>0.6.2</dd>
+        <dt>Genre</dt><dd>Action-RPG</dd>
+        <dt data-l="fr">Contenu</dt><dt data-l="en" hidden>Content</dt><dd data-l="fr">violence stylisée contre des machines, sans sang</dd><dd data-l="en" hidden>stylised violence against machines, no blood</dd>
+      </dl>
+    </div>
+  </div>
+  <p class="note" data-l="fr">RŌSOKU est une œuvre de fiction. Aucun argent réel n'est utilisé et rien dans le jeu n'est un conseil financier.</p>
+  <p class="note" data-l="en" hidden>RŌSOKU is a work of fiction. No real money is used and nothing in the game is financial advice.</p>
+</section>
+
+</main>
+
+<footer>
+  <img src="images/studio.png" alt="Kursin's Lab">
+  <p>© 2026 Kursin's Lab. <span data-l="fr">Tous droits réservés.</span><span data-l="en" hidden>All rights reserved.</span></p>
+  <p data-l="fr">RŌSOKU, son logo et ses visuels appartiennent à Kursin's Lab. Le jeu est offert pour un usage personnel ; sa revente ou sa redistribution est interdite.</p>
+  <p data-l="en" hidden>RŌSOKU, its logo and its visuals belong to Kursin's Lab. The game is free for personal use; reselling or redistributing it is not allowed.</p>
+</footer>
+
+<div class="lb" hidden><img alt=""></div>
+
+<script>
+(function(){
+  var KEY="rosoku-lang";
+  function set(l){
+    document.documentElement.lang=l;
+    document.querySelectorAll("[data-l]").forEach(function(e){e.hidden=e.getAttribute("data-l")!==l});
+    document.querySelectorAll(".lang button").forEach(function(b){b.classList.toggle("on",b.dataset.set===l)});
+    try{localStorage.setItem(KEY,l)}catch(e){}
+  }
+  document.querySelectorAll(".lang button").forEach(function(b){b.onclick=function(){set(b.dataset.set)}});
+  var saved=null;try{saved=localStorage.getItem(KEY)}catch(e){}
+  set(saved||((navigator.language||"fr").slice(0,2)==="fr"?"fr":(saved||"fr")));
+  var lb=document.querySelector(".lb"),li=lb.querySelector("img");
+  document.querySelectorAll(".gal img").forEach(function(i){i.onclick=function(){li.src=i.src;li.alt=i.alt;lb.hidden=false}});
+  lb.onclick=function(){lb.hidden=true};
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")lb.hidden=true});
+})();
+</script>
+</body>
+</html>
